@@ -46,6 +46,7 @@ public class WardLightHandler {
 
         LanternType current = LanternUtil.updateCurrentLantern(player);
         LanternType ward = current != null && LanternUtil.hasWardedLantern(player, current) ? current : null;
+        LanternUtil.setWard(player, ward);
         for (LanternType type : LanternType.values()) {
             syncWardLight(player, ModRegistry.WARDLIGHTS.get(type), type == ward);
         }

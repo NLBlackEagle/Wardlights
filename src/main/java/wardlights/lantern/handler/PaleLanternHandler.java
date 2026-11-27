@@ -78,12 +78,14 @@ public class PaleLanternHandler {
     /**
      * True when this mob should leave the player alone: it's on the ignore list,
      * a Pale Lantern's ward is active for the player, and the player hasn't hit it.
+     *
+     * <p>Runs on every target search, so the cheap checks go first and the ward is the stored one.
      */
     public static boolean isIgnoring(EntityLivingBase mob, EntityPlayer player) {
-        return isIgnoredEntity(mob)
+        return LanternUtil.isWardUp(player, LanternType.PALE)
+                && isIgnoredEntity(mob)
                 && mob.getRevengeTarget() != player
-                && !TargetMemory.hasNoticed(mob, player)
-                && LanternUtil.hasWardedLantern(player, LanternType.PALE);
+                && !TargetMemory.hasNoticed(mob, player);
     }
 
     private static boolean isIgnoredEntity(Entity entity) {

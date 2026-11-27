@@ -30,6 +30,9 @@ public final class LanternUtil {
     /** Player data: the name of their current lantern type (see {@link #getCurrentLantern}). */
     private static final String CURRENT_LANTERN_TAG = Wardlights.MODID + ":current_lantern";
 
+    /** Player data: the name of the lantern type whose ward is up for them (see {@link #isWardUp}). */
+    private static final String WARD_TAG = Wardlights.MODID + ":ward";
+
     /** Brightest light level in the game; no light reaches this many blocks. */
     private static final int MAX_LIGHT = 15;
 
@@ -229,6 +232,31 @@ public final class LanternUtil {
         BlockPos pos = new BlockPos(player);
         return (getActiveLanternType(player) == type && meetsActivationCondition(player.world, pos))
                 || isNearWorkingPlacedLantern(player.world, pos, type);
+    }
+
+    /**
+     * Stores whose ward is up for the player (null for none). Set twice a second by
+     * WardLightHandler, right after it picks the current lantern.
+     */
+    public static void setWard(EntityPlayer player, @Nullable LanternType ward) {
+        String name = ward == null ? "" : ward.name();
+        if (!name.equals(player.getEntityData().getString(WARD_TAG))) {
+            if (ward != null) {
+                player.getEntityData().setString(WARD_TAG, name);
+            } else {
+                player.getEntityData().removeTag(WARD_TAG);
+            }
+        }
+    }
+
+    /**
+     * The same answer as {@link #hasWardedLantern}, but read from what the last check
+     * stored (at most half a second behind) instead of looking at light levels and
+     * placed lanterns again. For checks that run all the time, like a mob's target
+     * search, which can ask about every player many times a second.
+     */
+    public static boolean isWardUp(EntityPlayer player, LanternType type) {
+        return type.name().equals(player.getEntityData().getString(WARD_TAG));
     }
 
     /**

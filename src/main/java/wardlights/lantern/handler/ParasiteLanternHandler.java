@@ -78,14 +78,17 @@ public class ParasiteLanternHandler {
      * True when this parasite should leave the player alone right now: the player
      * has a Parasite Lantern, hasn't hit it, it hasn't noticed them before, and
      * the current roll says ignore.
+     *
+     * <p>Runs for every player on every target search of every parasite without a
+     * target, so the cheap checks go first and the ward is the stored one.
      */
     public static boolean isIgnoring(EntityLivingBase parasite, EntityPlayer player) {
         LanternConfig config = WardlightsConfig.server.lanterns;
         return config.parasiteIgnoreChance > 0
+                && LanternUtil.isWardUp(player, LanternType.PARASITE)
                 && parasite.getRevengeTarget() != player
-                && !TargetMemory.hasNoticed(parasite, player)
-                && LanternUtil.hasWardedLantern(player, LanternType.PARASITE)
-                && roll(parasite, player, config.parasiteRerollSeconds * 20L) < config.parasiteIgnoreChance;
+                && roll(parasite, player, config.parasiteRerollSeconds * 20L) < config.parasiteIgnoreChance
+                && !TargetMemory.hasNoticed(parasite, player);
     }
 
     public static boolean isParasite(Entity entity) {

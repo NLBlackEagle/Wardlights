@@ -1,10 +1,9 @@
 package wardlights.compat;
 
+import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigHandler;
 
 /**
  * Reads SRPMixins' adaptation config (its overhaul of Living/Sentient Armor
@@ -17,22 +16,22 @@ public final class SRPMixinsCompat {
     }
 
     /** Fire Multiplier Dmg Types, as SRPMixins parsed them. */
-    public static Set<String> getFireTypes() {
-        return SRPMixinsConfigProvider.fireMultiDmgTypes;
+    public static List<String> getFireTypes() {
+        return ConfigHandler.tweaks.adaptation.fireMultiDmgTypes;
     }
 
     /** Burning Adaptation Effectiveness. */
     public static double getBurningEffectiveness() {
-        return SRPMixinsConfigHandler.adaptation.burningAdaptationEffectiveness;
+        return ConfigHandler.tweaks.adaptation.burningAdaptationEffectiveness;
     }
 
     /** Adaptation Type Overrides, as SRPMixins parsed them (from -> to). */
     public static Map<String, String> getTypeOverrides() {
-        return SRPMixinsConfigProvider.adaptationOverrides;
+        return ConfigHandler.tweaks.adaptation.adaptationTypeOverrides;
     }
 
     /** Fix Blacklist Check: player and mob names are only checked against the Mobs list. */
     public static boolean isBlacklistCheckFixed() {
-        return SRPMixinsConfigHandler.adaptation.fixBlacklistCheck;
+        return ConfigHandler.fixes.adaptation.fixBlacklistCheck;
     }
 }

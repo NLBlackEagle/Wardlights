@@ -1,7 +1,7 @@
 package wardlights.bauble.crown;
 
+import java.util.Collection;
 import java.util.Random;
-import java.util.Set;
 
 import javax.annotation.Nullable;
 
@@ -129,7 +129,7 @@ public class BloomingCrownHandler {
 
     /** A fire damage type, or "isBurning" in the list and the wearer is on fire. */
     private static boolean isFire(DamageSource damage, EntityLivingBase wearer) {
-        Set<String> fireTypes = AdaptationRules.fireTypes();
+        Collection<String> fireTypes = AdaptationRules.fireTypes();
         return fireTypes.contains(damage.getDamageType()) || fireTypes.contains("isBurning") && wearer.isBurning();
     }
 

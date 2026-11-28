@@ -1,6 +1,7 @@
 package wardlights.bauble.crown;
 
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -77,7 +78,7 @@ final class AdaptationRules {
     }
 
     /** Damage types counted as fire; "isBurning" stands for any hit while on fire. */
-    static Set<String> fireTypes() {
+    static Collection<String> fireTypes() {
         if (hasSrpMixins()) {
             return SRPMixinsCompat.getFireTypes();
         }

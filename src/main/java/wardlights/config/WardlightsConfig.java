@@ -587,6 +587,31 @@ public class WardlightsConfig {
 		@Config.RangeInt(min = 0, max = 128)
 		public int lanternAnimationDistance = 16;
 
+		@Config.Comment("Size of the lantern worn on the hip (1 = the full size of the lantern's model). Needs the \"Hip Lantern\" mixin toggle.")
+		@Config.Name("Hip Lantern Size")
+		@Config.RangeDouble(min = 0.2, max = 1.5)
+		public double hipLanternSize = 0.6;
+
+		@Config.Comment("How strongly each step swings the hip lantern. 0 = only real movement swings it.")
+		@Config.Name("Hip Lantern Step Swing")
+		@Config.RangeDouble(min = 0, max = 3)
+		public double hipLanternStepSwing = 1;
+
+		@Config.Comment("Moves the hip lantern away from the hip, in pixels.")
+		@Config.Name("Hip Lantern Offset Out")
+		@Config.RangeDouble(min = -4, max = 8)
+		public double hipLanternOffsetOut = 0;
+
+		@Config.Comment("Moves the hip lantern up, in pixels.")
+		@Config.Name("Hip Lantern Offset Up")
+		@Config.RangeDouble(min = -8, max = 8)
+		public double hipLanternOffsetUp = 0;
+
+		@Config.Comment("Moves the hip lantern forward, in pixels.")
+		@Config.Name("Hip Lantern Offset Forward")
+		@Config.RangeDouble(min = -8, max = 8)
+		public double hipLanternOffsetForward = 0;
+
 		@Config.Comment("Color of the Badge of Bravery's glint as a hex RRGGBB value (vanilla's purple glint is "
 				+ "8040CC). The glint adds its color onto the item, so this is also its strength: darker grays "
 				+ "make a fainter glint, FFFFFF is the brightest. Needs the \"Glint Color\" mixin toggle.")
@@ -727,6 +752,13 @@ public class WardlightsConfig {
 		@Config.RequiresMcRestart
 		@MixinConfig.MixinToggle(earlyMixin = "mixins.wardlights.targeting.json", defaultValue = true)
 		public boolean lanternTargetSearch = true;
+
+		@Config.Comment("Shows the lantern worn in a Baubles slot hanging from the player's right hip, swinging as they move. "
+				+ "Patches Minecraft's player renderer.")
+		@Config.Name("Hip Lantern")
+		@Config.RequiresMcRestart
+		@MixinConfig.MixinToggle(earlyMixin = "mixins.wardlights.hiplantern.json", defaultValue = true)
+		public boolean hipLantern = true;
 	}
 
 	@Mod.EventBusSubscriber(modid = Wardlights.MODID)
